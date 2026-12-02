@@ -1,0 +1,6 @@
+<network>
+  <name>sriovnet</name>
+  <!-- Isolated L2 segment (no <forward>, no IP) carrying only VF traffic -->
+  <bridge name='sriovnet' stp='off' delay='0'/>
+  <mtu size='1500'/>
+</network>

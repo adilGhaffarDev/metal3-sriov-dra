@@ -1,0 +1,40 @@
+# Same manifest is used before (device plugin) and after (DRA + DRAExtendedResource) the switch.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sriov-app
+  namespace: sriov-test
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: sriov-app
+  template:
+    metadata:
+      labels:
+        app: sriov-app
+        sriov-test: "true"
+      annotations:
+        k8s.v1.cni.cncf.io/networks: sriov-net
+    spec:
+      nodeSelector:
+        feature.node.kubernetes.io/network-sriov.capable: "true"
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: sriov-app
+      containers:
+      - name: app
+        image: ghcr.io/nicolaka/netshoot:v0.13
+        command: ["sleep", "infinity"]
+        securityContext:
+          capabilities:
+            add: ["NET_RAW"]
+        resources:
+          requests:
+            openshift.io/sriov_igb: "1"
+          limits:
+            openshift.io/sriov_igb: "1"

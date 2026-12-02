@@ -1,0 +1,17 @@
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetwork
+metadata:
+  name: sriov-net
+  namespace: sriov-network-operator
+spec:
+  resourceName: sriov_igb
+  networkNamespace: sriov-test
+  spoofChk: "on"
+  trust: "off"
+  ipam: |
+    {
+      "type": "whereabouts",
+      "range": "10.56.0.0/24",
+      "range_start": "10.56.0.10",
+      "range_end": "10.56.0.199"
+    }

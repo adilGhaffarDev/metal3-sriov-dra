@@ -1,0 +1,17 @@
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetworkNodePolicy
+metadata:
+  name: igb-netdevice
+  namespace: sriov-network-operator
+spec:
+  # DRA mode: becomes DeviceAttributes value "openshift.io/sriov_igb" and DeviceClass "sriov-igb"
+  resourceName: sriov_igb
+  nodeSelector:
+    feature.node.kubernetes.io/network-sriov.capable: "true"
+  priority: 99
+  numVfs: 4
+  deviceType: netdevice
+  nicSelector:
+    # Emulated Intel 82576 PF; primary NICs are virtio so this is unique
+    vendor: "8086"
+    deviceID: "10c9"

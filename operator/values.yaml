@@ -1,0 +1,26 @@
+# Helm values for the operator chart on main.
+operator:
+  extraEnv:
+    # Required for the emulated igb PF
+    DEV_MODE: "TRUE"
+  # The operator uses the validation webhook to block gate changes while policies exist
+  admissionControllers:
+    enabled: true
+    certificates:
+      certManager:
+        enabled: true
+        generateSelfSigned: true
+
+sriovOperatorConfig:
+  deploy: true
+  logLevel: 2
+  configDaemonNodeSelector:
+    feature.node.kubernetes.io/network-sriov.capable: "true"
+  disableDrain: false
+  # dynamicResourceAllocation is switched later with kubectl patch, not here
+  featureGates: {}
+
+# images.operator, images.sriovConfigDaemon and images.webhook are set with
+# --set in the helm install command (Step 6), because the tag changes per build.
+images:
+  sriovDraDriver: ghcr.io/k8snetworkplumbingwg/dra-driver-sriov:latest
